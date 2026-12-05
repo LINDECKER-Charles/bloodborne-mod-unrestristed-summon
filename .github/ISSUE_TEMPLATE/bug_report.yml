@@ -1,0 +1,59 @@
+name: Bug report
+description: The tool fails, or the mod does not behave as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never attach game files or the files the tool generates (`*.dcx`, the `zz-bbmod` folder): they contain
+        FromSoftware data.
+  - type: dropdown
+    id: target
+    attributes:
+      label: Where do you play?
+      options:
+        - bbport
+        - shadPS4
+        - both
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Tool version (`bb-unrestricted-summon --version`), game patch, bbport or shadPS4 version.
+      placeholder: bb-unrestricted-summon 1.0.0, Bloodborne 1.09, bbport …
+    validations:
+      required: true
+  - type: dropdown
+    id: check
+    attributes:
+      label: In-game check
+      description: The step of [To check in game](https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/blob/main/docs/TECHNICAL.md#to-check-in-game) that does not hold for you, if any. None for an issue with the tool itself.
+      options:
+        - 1. The game's mark event is stopped
+        - 2. More than two NPC phantoms
+        - 3. Valtr
+        - 4. Summon again
+        - 5. Research Hall
+        - 6. Boss killed
+        - 7. Quests
+        - 8. Uninstall
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: For an in-game issue, say where (area, hunter), which hunters were already summoned, the boss alive, the stage of the hunter's quest, and New Game+ cycle.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Console output
+      description: The full output of the command or `.cmd` file you ran, and of `status`. Replace personal folder names if you wish.
+      render: text
+  - type: input
+    id: other-mods
+    attributes:
+      label: Other mods installed
+      description: Especially mods that change event files (`*.emevd.dcx`), and Seamless co-op.
