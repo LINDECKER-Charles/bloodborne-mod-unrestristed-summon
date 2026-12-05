@@ -1,0 +1,12 @@
+{
+  "page": null,
+  "modId": null,
+  "files": {
+    "ready": {
+      "fileId": null,
+      "displayName": "Unrestricted summon {version} (game 1.09)",
+      "archiveName": "bb-unrestricted-summon-{version}-ready-1.09.zip",
+      "description": "docs/nexus/ready-description.txt"
+    }
+  }
+}
