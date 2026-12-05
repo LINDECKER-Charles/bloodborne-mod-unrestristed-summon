@@ -1,7 +1,9 @@
 # Publication sur Nexus Mods
 
-Page du mod : brouillon créé le 2026-12-05 avec la 0.1.0, fichier envoyé à la main, pas encore publiée (adresse et
-identifiants à reporter dans `release/nexus.json` une fois la page publiée). Ce fichier garde ce qui a été mis dans chaque champ du formulaire, et dit comment les versions suivantes partent
+Page du mod : <https://www.nexusmods.com/bloodborne/mods/864>, brouillon créé le 2026-12-05 avec la 0.1.0 (champs,
+galerie, fichier `ready` de la release `v0.1.0`, permissions et crédits repris de Madaras forever), pas encore publiée :
+le champ obligatoire *Generative AI usage* est laissé au mainteneur. `page`, `modId` et `fileId` sont à reporter dans
+`release/nexus.json` une fois la page publiée. Ce fichier garde ce qui a été mis dans chaque champ du formulaire, et dit comment les versions suivantes partent
 d'elles-mêmes. Tout le texte destiné aux joueurs est dans ce dossier.
 
 **Un seul fichier sur Nexus : le mod déjà construit pour la 1.09**, comme Repair Tool
