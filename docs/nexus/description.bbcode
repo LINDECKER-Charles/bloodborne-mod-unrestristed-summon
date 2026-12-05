@@ -1,0 +1,163 @@
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/main/docs/images/banner.png[/img][/center]
+
+[size=5][b]Every NPC summon mark, as long as the area's boss is alive.[/b][/size]
+
+In the game, an NPC hunter's summon mark shows only when a list of conditions holds: fewer than two summons present, no other hunter of the area already summoned, the hunter's quest at the right stage, sometimes a rune worn or an item owned. With this mod, [b]every mark of an area shows as long as its boss is alive[/b] and you own the [b]Old Hunter Bell[/b]: 21 hunters in 9 areas, Chalice Dungeons left as they are. For [b]bbport[/b] and [b]shadPS4[/b], Bloodborne PS4 patch 1.09.
+
+[b]Version 0.1: not yet checked in game.[/b] It is built and tested against the game's files, not played yet. Please report what you see, good or bad, on the [url=https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/issues]GitHub issues[/url], following the [url=https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/blob/main/docs/TECHNICAL.md#to-check-in-game]in-game check list[/url].
+
+[list]
+[*][b]Visible marks[/b]: each hunter's mark shows while the area's boss lives and you own the Old Hunter Bell, whatever the hunter's quest, your runes or your other summons.
+[*][b]No cap, no rival marks[/b]: summoning a hunter no longer hides the other marks: ring at each of them. [i]Experimental[/i]: what the game does past two NPC phantoms at once is not checked yet.
+[*][b]Summon again[/b]: a hunter who was summoned, died or went home is offered again each time the area reloads (death, return from the Hunter's Dream). [i]Experimental[/i]: a hunter whose phantom died is also offered again about ten seconds later, in the same load, if the game agrees to bring them back.
+[*][b]Adds, never replaces[/b]: the mod only adds events to nine area files. The game's events stay as they are, and it stays active online under bbport.
+[*][b]Ready to use[/b] from this page for patch 1.09, no executable. The [b]tool[/b] that builds it from your own game, merged with your other bbmod mods, is on GitHub.
+[/list]
+
+[line]
+
+[size=4][b]The marks[/b][/size]
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/main/docs/images/marks.png[/img][/center]
+
+[list]
+[*][b]Central Yharnam[/b] (Cleric Beast): Father Gascoigne, Vileblood Hunter Alfred
+[*][b]Cathedral Ward[/b] (Vicar Amelia): Henriett
+[*][b]Old Yharnam[/b] (Blood-starved Beast, Darkbeast Paarl): Vileblood Hunter Alfred, Defector Antal, Yamamura the Wanderer
+[*][b]Forbidden Woods[/b] (Shadows of Yharnam): Old Hunter Henryk, Younger Madaras Twin
+[*][b]Byrgenwerth[/b] (Rom): Mensis Scholar Damian, Younger Madaras Twin, Old Hunter Henryk
+[*][b]Yahar'gul, Unseen Village[/b] (The One Reborn): Yamamura the Wanderer, Defector Antal
+[*][b]Upper Cathedral Ward[/b] (Ebrietas): Mensis Scholar Damian
+[*][b]Hunter's Nightmare[/b] (Ludwig, Laurence): Henriett, Valtr, Younger Madaras Twin
+[*][b]Research Hall[/b] (Living Failures): Yamamura the Wanderer
+[/list]
+
+Valtr shows as the League's master while his quest is not over and as the Beast Eater after, never both, as in the game.
+
+[size=4][b]How it works[/b][/size]
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/main/docs/images/how-it-works.png[/img][/center]
+
+For each hunter, the game runs a mark event that checks the whole list of conditions. The mod adds, for each hunter, its own mark event: it stops the game's, then shows the same mark on the conditions that are left (Old Hunter Bell, the hunter neither summoned nor dismissed, the area's boss alive, your own world). The game's summon event then brings the hunter in, unchanged. An event per area clears the hunters' "summoned" and "dismissed" flags each time the area's events start over; another one, experimental, does it about ten seconds after a phantom leaves and starts the game's summon event again. The mod writes no flag of its own.
+
+[line]
+
+[size=4][b]Ready to use or tool?[/b][/size]
+
+[list]
+[*][b]This page, ready to use (game 1.09)[/b]: the mod already built. Bloodborne PS4 CUSA03173 at patch 1.09, on [b]bbport[/b] or [b]shadPS4[/b]. Nothing to run, no executable. It replaces nine whole event files: do not combine it with another mod that replaces the same ones.
+[*][b]bb-unrestricted-summon, for Windows, on GitHub[/b]: the tool. It builds the mod from your own dump of Bloodborne (CUSA03173) and merges it with your other [url=https://github.com/LINDECKER-Charles/bloodborne-formats/blob/main/docs/bbmod/STANDARD.md]bbmod[/url] mods into zz-bbmod, on top of the files the game loads. Windows 10/11 x64, self-contained. Download it from the [url=https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/releases/latest]latest GitHub release[/url]: it is not offered on Nexus Mods.
+[/list]
+
+[size=4][b]Installation — ready to use (this page)[/b][/size]
+
+[b]Madaras forever[/b]: this mod already includes its summon. Uninstall it first, however you installed it.
+
+[list]
+[*][b]bbport[/b]: extract the archive into bbport's [b]mods[/b] folder, so that you get [b]mods\UnrestrictedSummon\dvdroot_ps4[/b]. Restart the game: bbport enables the new mod folder by itself ("Mods & patches").
+[*][b]shadPS4[/b]: copy [b]UnrestrictedSummon\dvdroot_ps4[/b] into [b]<game>-mods[/b] so that you get [b]<game>-mods\dvdroot_ps4[/b], the folder next to the game folder (for D:\Games\CUSA03173: D:\Games\CUSA03173-mods). Restart the game. The copy overwrites another mod's same files in -mods: with other mods of these event files, use the tool.
+[/list]
+
+Pick one target per game: bbport also loads shadPS4's -mods folder.
+
+[size=4][b]Installation — tool (GitHub)[/b][/size]
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/main/docs/images/install.png[/img][/center]
+
+[list=1]
+[*]Download [b]bb-unrestricted-summon-<version>-win-x64.zip[/b] from the [url=https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/releases/latest]latest GitHub release[/url] and extract it anywhere — [b]not[/b] into bbport's mods folder.
+[*]Close the game, then double-click the script for your target; it shows the folders it uses.
+[list]
+[*][b]bbport[/b]: [b]install-bbport.cmd[/b]. It finds bbport above the game its launcher plays. Not found? Drop your bbport folder (the one holding Bloodborne.exe) onto the script.
+[*][b]shadPS4[/b]: drop the game folder shadPS4 runs (the one holding eboot.bin) onto [b]install-shadps4.cmd[/b].
+[/list]
+[*]Start the game. Under bbport, keep [b]zz-bbmod last[/b] in "Mods & patches".
+[/list]
+
+With the tool, [b]Madaras forever can stay installed[/b]: both merge into zz-bbmod. Under shadPS4, delete Madaras forever's ready-to-use files first. The tool refuses to install over this page's ready-to-use file: remove that one first. [b]status-bbport.cmd[/b] and [b]status-shadps4.cmd[/b] show what the merge holds, without changing anything.
+
+[size=4][b]Uninstall[/b][/size]
+
+[list]
+[*][b]Ready to use[/b]: delete [b]mods\UnrestrictedSummon[/b] (bbport), or the nine files you copied into [b]<game>-mods\dvdroot_ps4\event[/b] (shadPS4), then restart the game.
+[*][b]Tool[/b]: close the game, then double-click [b]uninstall-bbport.cmd[/b] or [b]uninstall-shadps4.cmd[/b]: the mod's events are removed and your other bbmod mods merged again.
+[/list]
+
+[line]
+
+[size=4][b]Compatibility[/b][/size]
+
+[list]
+[*][b]Other bbmod mods[/b] (with the tool): merged together into zz-bbmod, on top of the files the game loads. Keep zz-bbmod last in bbport's "Mods & patches". Repair Tool and Auto-refill from Storage share no file with this mod.
+[*][b]Madaras forever[/b]: with both tools, both install together; Madaras' mark may blink for a moment when that mod's own conditions stop holding. With the ready-to-use files, keep this mod only: it includes Madaras' summon.
+[*][b]Other mods of the same event files[/b] (the nine areas above): the last one loaded wins. The tool refuses to build if these events differ from patch 1.09, and writes nothing.
+[*][b]Seamless co-op[/b]: its event files go over every mod, this one included.
+[*][b]Windows[/b] only for the tool.
+[/list]
+
+[size=4][b]FAQ[/b][/size]
+
+[b]Is it safe to play online?[/b]
+Only local event files change; nothing is sent to the server and the executable is not patched (bbport disables executable patches online, not file mods). Marks show in your own world only, as in the game. Play at your own risk, as with any mod.
+
+[b]Does it touch my save?[/b]
+It writes no flag of its own: only the game's own summon flags (the mark, "summoned", "dismissed"), which the game's events take over again once the mod is removed.
+
+[b]Does it work with the hunter's quest over, or the hunter dead in my world?[/b]
+Yes: the mark is offered whatever the stage of the hunter's quest, as long as the area's boss is alive. The summon is a character of its own.
+
+[b]What is still to be checked?[/b]
+Everything in game, version 0.1 being built and tested against the game's files only. The two experimental parts (more than two NPC phantoms, summoning again in the same load) depend on what the game engine accepts. The [url=https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/blob/main/docs/TECHNICAL.md#to-check-in-game]check list[/url] says what to look at.
+
+[b]Why is the tool not on this page?[/b]
+Nexus Mods' antivirus scan held the executable of another of my tools in quarantine, and only Nexus support can lift it. This page offers the mod already built; the tool is on GitHub, with its SHA-256 and a build attestation.
+
+[b]The tool's console text is in French.[/b]
+Yes, for now. Lines starting with "Erreur" say what is missing — usually a folder.
+
+[line]
+
+[size=4][b]Source code and credits[/b][/size]
+
+Source code, the tool, full documentation and issue tracker: [url=https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon]github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon[/url] (MIT license).
+
+Thanks to the FromSoftware modding community, whose tools and documentation (Smithbox, WitchyBND, DarkScript3, Paramdex) map these formats.
+
+Images: game screenshots and illustrations © FromSoftware / Sony Interactive Entertainment, via [url=https://www.bloodborne-wiki.com]bloodborne-wiki.com[/url]; not covered by the MIT license.
+
+Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony Interactive Entertainment. Bloodborne is a trademark of Sony Interactive Entertainment. The ready-made file and the files the tool generates contain FromSoftware data: please do not re-upload them.
+
+[line]
+
+[spoiler]
+[size=4][b]Français[/b][/size]
+
+Dans le jeu, la marque d'invocation d'un chasseur PNJ n'apparaît qu'à une liste de conditions : moins de deux invocations présentes, aucun autre chasseur de la zone déjà invoqué, la quête du chasseur au bon stade, parfois une rune portée ou un objet possédé. Avec ce mod, [b]toutes les marques d'une zone apparaissent tant que son boss est en vie[/b] et que tu possèdes la [b]Cloche de chasseur du temps jadis[/b] : 21 chasseurs dans 9 zones, les donjons des calices restant tels quels. Plus de plafond, plus de marque qui disparaît parce qu'un autre chasseur est invoqué ; un chasseur invoqué, mort ou renvoyé est de nouveau proposé à chaque rechargement de la zone. Expérimental : plus de deux fantômes PNJ à la fois, et un chasseur reproposé dans le même chargement, une dizaine de secondes après la mort de son fantôme.
+
+[b]Version 0.1 : pas encore vérifiée en jeu.[/b] Construite et testée sur les fichiers du jeu, pas encore jouée. Dis ce que tu observes, en bien ou en mal, dans les [url=https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/issues]issues GitHub[/url], en suivant la [url=https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/blob/main/docs/TECHNICAL.fr.md]fiche technique[/url].
+
+Pour [b]bbport[/b] et [b]shadPS4[/b]. Le mod ne fait qu'ajouter des événements à neuf fichiers de zone : les événements du jeu restent tels quels, et il reste actif en ligne sous bbport. Aucun drapeau propre : il n'écrit que les drapeaux d'invocation du jeu, que les événements du jeu reprennent en main une fois le mod retiré.
+
+[b]Prêt à l'emploi[/b] (cette page, version 1.09, sans exécutable) : désinstaller d'abord Madaras forever, que ce mod comprend. Sous bbport, extraire l'archive dans le dossier mods de bbport (on obtient mods\UnrestrictedSummon\dvdroot_ps4), puis relancer le jeu ; pour le retirer, supprimer mods\UnrestrictedSummon. Sous shadPS4, copier UnrestrictedSummon\dvdroot_ps4 dans <jeu>-mods (on obtient <jeu>-mods\dvdroot_ps4, le dossier voisin du dossier du jeu), puis relancer le jeu ; pour le retirer, supprimer les neuf fichiers copiés dans <jeu>-mods\dvdroot_ps4\event. Il remplace neuf fichiers d'événements entiers : pas de cumul avec un autre mod qui remplace les mêmes.
+
+[b]Outil[/b] (GitHub, Windows) : il construit le mod depuis ton propre dump et le fusionne avec tes autres mods bbmod dans zz-bbmod ; Madaras forever peut alors rester installé. Extraire l'archive de la [url=https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/releases/latest]dernière release[/url] n'importe où (pas dans le dossier mods de bbport), fermer le jeu, puis double-cliquer install-bbport.cmd (bbport) ou glisser le dossier du jeu lancé par shadPS4 (celui qui contient eboot.bin) sur install-shadps4.cmd. Garder zz-bbmod en dernier dans « Mods & patches » sous bbport. Désinstaller : uninstall-bbport.cmd ou uninstall-shadps4.cmd. L'outil refuse de s'installer par-dessus le fichier prêt à l'emploi : retirer d'abord celui-ci.
+
+Choisir une seule cible par jeu : bbport charge aussi le dossier -mods de shadPS4.
+
+Documentation complète en français : [url=https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/blob/main/README.fr.md]README[/url] et [url=https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/blob/main/docs/TECHNICAL.fr.md]fiche technique[/url] sur GitHub.
+
+[b]Du même auteur[/b] : [url=https://www.nexusmods.com/bloodborne/mods/861]Madaras forever[/url], la marque du cadet des jumeaux Madaras après la quête de Valtr ; [url=https://www.nexusmods.com/bloodborne/mods/856]Auto-refill from Storage[/url], tes consommables choisis se réapprovisionnent depuis le stockage ; [url=https://www.nexusmods.com/bloodborne/mods/858]Repair Tool[/url], la Poudre de réparation, vendue par les Messagers du bain, répare tes armes contre des Balles de vif-argent. Et [url=https://www.nexusmods.com/bloodborne/mods/833]Bloodborne Legendary Run[/url], guide du jeu et suivi de ta chasse, succès après succès : [url=https://bloodborne-legendary-run.com/fr]bloodborne-legendary-run.com[/url].
+[/spoiler]
+
+[line]
+
+[size=4][b]My other mods and projects[/b][/size]
+
+[center][url=https://bloodborne-legendary-run.com/en/download][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/main/docs/images/legendary-run.png[/img][/url][/center]
+
+[list]
+[*][b][url=https://www.nexusmods.com/bloodborne/mods/861]Madaras forever[/url][/b]: once Valtr's quest is over, the Younger Madaras Twin's summon mark is back, as long as you wear the Impurity rune and he lives. For [b]bbport[/b] and [b]shadPS4[/b].
+[*][b][url=https://www.nexusmods.com/bloodborne/mods/856]Auto-refill from Storage[/url][/b]: your chosen consumables (Fire Paper, Beast Blood Pellets, Throwing Knives...) refill from storage like Blood Vials and Quicksilver Bullets: at lamps, on death and on travel to the Hunter's Dream. For [b]bbport[/b] and [b]shadPS4[/b].
+[*][b][url=https://www.nexusmods.com/bloodborne/mods/858]Repair Tool[/url][/b]: Repair Powder, a hunter tool sold by the Bath Messengers, repairs both right-hand weapons for a few Quicksilver Bullets. For [b]bbport[/b] and [b]shadPS4[/b].
+[*][b][url=https://www.nexusmods.com/bloodborne/mods/833]Bloodborne Legendary Run[/url][/b]: a guide to the game and a tracker for your hunt, where every achievement is a star to light, canvas after canvas. On Windows, the desktop app reads your playthrough on PC ([b]bbport[/b] or [b]shadPS4[/b]), lights your stars while you play and keeps the area's loot on screen. Also on the web and Android (closed beta): [url=https://bloodborne-legendary-run.com/en]bloodborne-legendary-run.com[/url].
+[/list]

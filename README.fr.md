@@ -64,10 +64,28 @@ quels.
 
 ## Installer
 
-<p align="center"><img src="docs/images/install.png" alt="Installer : extraire la dernière release hors du dossier mods de bbport, Madaras forever peut rester installé, double-cliquer install-bbport.cmd ou glisser le dossier du jeu shadPS4 sur install-shadps4.cmd, garder zz-bbmod en dernier, puis lancer le jeu" width="100%"></p>
-
 Il faut **bbport** ou **shadPS4** et Bloodborne PS4 (CUSA03173, version 1.09). Choisis **une seule cible par jeu** :
-bbport charge aussi le dossier `<jeu>-mods` de shadPS4.
+bbport charge aussi le dossier `<jeu>-mods` de shadPS4. Deux façons :
+
+### 1. Prêt à l'emploi
+
+Le mod déjà construit pour la version 1.09 : `bb-unrestricted-summon-<version>-ready-1.09.zip` de la
+[dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/releases/latest). C'est une
+simple archive, sans exécutable : les neuf fichiers d'événements du jeu des zones ci-dessus, avec les événements du
+mod ajoutés. [Madaras forever](https://github.com/LINDECKER-Charles/bloodborne-mod-madaras-forever), que ce mod
+comprend, doit être désinstallé d'abord.
+
+- **bbport** : extrais-la dans le dossier `mods` de bbport pour obtenir `mods\UnrestrictedSummon\dvdroot_ps4`, puis
+  relance le jeu : bbport active seul le nouveau dossier.
+- **shadPS4** : copie `UnrestrictedSummon\dvdroot_ps4` dans `<jeu>-mods` pour obtenir `<jeu>-mods\dvdroot_ps4`, le
+  dossier voisin du dossier du jeu (pour `D:\Jeux\CUSA03173` : `D:\Jeux\CUSA03173-mods`), puis relance le jeu.
+
+Elle remplace des fichiers d'événements entiers : un autre mod qui remplace les mêmes l'écrase, ou est écrasé. Avec de
+tels mods, prends l'outil.
+
+### 2. Avec l'outil
+
+<p align="center"><img src="docs/images/install.png" alt="Installer : extraire la dernière release hors du dossier mods de bbport, Madaras forever peut rester installé, double-cliquer install-bbport.cmd ou glisser le dossier du jeu shadPS4 sur install-shadps4.cmd, garder zz-bbmod en dernier, puis lancer le jeu" width="100%"></p>
 
 L'outil construit le mod depuis **ton propre dump** et le fusionne avec tes autres mods
 [bbmod](https://github.com/LINDECKER-Charles/bloodborne-formats/blob/main/docs/bbmod/STANDARD.md) dans `zz-bbmod`,
@@ -85,13 +103,16 @@ par-dessus les fichiers que charge le jeu. Windows seulement.
 
 [Madaras forever](https://github.com/LINDECKER-Charles/bloodborne-mod-madaras-forever) peut rester installé : ce mod
 le comprend déjà. Ses fichiers prêts à l'emploi sous shadPS4 doivent partir d'abord
-([détails](docs/TECHNICAL.fr.md#avec-dautres-mods)).
+([détails](docs/TECHNICAL.fr.md#avec-dautres-mods)). L'outil refuse de s'installer par-dessus le fichier prêt à
+l'emploi de ce mod : retire d'abord celui-ci.
 
 ## Désinstaller
 
-Ferme le jeu, puis double-clique `uninstall-bbport.cmd` ou `uninstall-shadps4.cmd` (ou lance
-`bb-unrestricted-summon uninstall bbport|shadps4`) : les événements du mod sont retirés et tes autres mods bbmod
-refusionnés. `status-bbport.cmd` / `status-shadps4.cmd` montrent ce que contient la fusion.
+- **Prêt à l'emploi** : supprime `mods\UnrestrictedSummon` (bbport), ou les neuf fichiers copiés dans
+  `<jeu>-mods\dvdroot_ps4\event` (shadPS4), puis relance le jeu.
+- **Avec l'outil** : ferme le jeu, puis double-clique `uninstall-bbport.cmd` ou `uninstall-shadps4.cmd` (ou lance
+  `bb-unrestricted-summon uninstall bbport|shadps4`) : les événements du mod sont retirés et tes autres mods bbmod
+  refusionnés. `status-bbport.cmd` / `status-shadps4.cmd` montrent ce que contient la fusion.
 
 ## À savoir
 

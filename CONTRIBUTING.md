@@ -53,3 +53,14 @@ Declaring a version publishes it: no tag to push by hand.
    attestation ([SECURITY.md](SECURITY.md#verify-a-release)) and the CHANGELOG section as notes. A version already
    tagged is skipped, so every other push to `main` publishes nothing. Release tags cannot be moved or deleted. A
    SemVer pre-release version (`1.1.0-beta.1`) is published as a GitHub pre-release.
+
+CI cannot build the file Nexus Mods offers (it has no game files, and the tool is distributed on GitHub only); it runs
+`python -m release.nexus check --version <version>` offline on every build. Then:
+
+3. the maintainer builds the mod ready to use for patch 1.09 from that release, on their PC, and adds it to it with
+   `release/ready.ps1 -Upload` ([build](docs/nexus/README.md#construire)): the release then has both archives, the
+   tool and the ready-to-use file;
+4. `ready.ps1 -Upload` starts the `Nexus Mods` workflow (`.github/workflows/nexus.yml`) on `main`, which sends that
+   release asset, byte for byte, to the Nexus Mods file of `release/nexus.json`, with the CHANGELOG lines as its
+   changelog ([upload](docs/nexus/README.md#versions-suivantes)). `CI` also calls it after every push to `main`: a
+   release without its ready-to-use file yet sends nothing, and a version already on Nexus is never sent again.

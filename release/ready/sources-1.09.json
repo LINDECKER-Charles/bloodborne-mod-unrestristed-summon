@@ -1,0 +1,14 @@
+{
+  "game": "Bloodborne CUSA03173, patch 1.09 (param.sfo 01.09, update merged into the dump)",
+  "sources": {
+    "event/m23_00_00_00.emevd.dcx": "36fb8fad1ed8f6528ed31a9dad43bebfb1cb0cfa8d68d9479b717509ebc632a0",
+    "event/m24_00_00_00.emevd.dcx": "244594781d805bd79fe97aa5cc1e08eee0d7c36c41b7947b00617191074dc17d",
+    "event/m24_01_00_00.emevd.dcx": "f6a580b0e827dd113393bd115fa0ce54f84b9f8f8ec1451ee62ba84d532fba17",
+    "event/m24_02_00_00.emevd.dcx": "42f5de982b3bda5745aa7f495655c00946395ee61acb18ce2177fa472951d98f",
+    "event/m27_00_00_00.emevd.dcx": "4e2a45b313d8f05567098dfec72fff09db95db9cf08775e0b0775b541f3f0b6c",
+    "event/m28_00_00_00.emevd.dcx": "aa2a833f31be4fea84ec0b3765c634a4ec46712425526ef2596955a44f308b0e",
+    "event/m32_00_00_00.emevd.dcx": "4a09a4dd3a26ab8b56f4f9d426b88949d3fde336b84773a7ea7ba0fb86c93524",
+    "event/m34_00_00_00.emevd.dcx": "630e354e45a85665651e15e4a50d79fc1462d925e2dbdb07d02ceccff20ff1bb",
+    "event/m35_00_00_00.emevd.dcx": "f9987e9fdd936cbda83c977e1a631b44c12abea7ed8cf3cc2d0bfd9ac77a8aae"
+  }
+}

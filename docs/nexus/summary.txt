@@ -1,0 +1,1 @@
+Every NPC summon mark outside the Chalice Dungeons (21 hunters, 9 areas) shows while the area's boss lives and you own the Old Hunter Bell: no summon cap, no rival mark, no quest condition; every hunter summonable again when the area reloads. Ready to use for bbport and shadPS4, patch 1.09. Version 0.1, not yet checked in game.
