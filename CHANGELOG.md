@@ -3,7 +3,7 @@
 All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - 2026-12-04
+## [0.1.0] - 2026-12-05
 
 First version, not yet checked in game.
 
