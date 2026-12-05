@@ -60,7 +60,7 @@ quest ends and as the Beast Eater after, never both, as in the game. Chalice Dun
 
 ## Install
 
-<p align="center"><img src="docs/images/install.png" alt="Install: extract the latest release outside bbport's mods folder, uninstall Madaras forever first, double-click install-bbport.cmd or drop the shadPS4 game folder onto install-shadps4.cmd, keep zz-bbmod last, then start the game" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Install: extract the latest release outside bbport's mods folder, Madaras forever can stay installed, double-click install-bbport.cmd or drop the shadPS4 game folder onto install-shadps4.cmd, keep zz-bbmod last, then start the game" width="100%"></p>
 
 Requires **bbport** or **shadPS4** and Bloodborne PS4 (CUSA03173, patch 1.09). Pick **one target per game**: bbport
 also loads shadPS4's `<game>-mods` folder.

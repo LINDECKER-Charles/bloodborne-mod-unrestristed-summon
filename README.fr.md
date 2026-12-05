@@ -61,7 +61,7 @@ quels.
 
 ## Installer
 
-<p align="center"><img src="docs/images/install.png" alt="Installer : extraire la dernière release hors du dossier mods de bbport, désinstaller d'abord Madaras forever, double-cliquer install-bbport.cmd ou glisser le dossier du jeu shadPS4 sur install-shadps4.cmd, garder zz-bbmod en dernier, puis lancer le jeu" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Installer : extraire la dernière release hors du dossier mods de bbport, Madaras forever peut rester installé, double-cliquer install-bbport.cmd ou glisser le dossier du jeu shadPS4 sur install-shadps4.cmd, garder zz-bbmod en dernier, puis lancer le jeu" width="100%"></p>
 
 Il faut **bbport** ou **shadPS4** et Bloodborne PS4 (CUSA03173, version 1.09). Choisis **une seule cible par jeu** :
 bbport charge aussi le dossier `<jeu>-mods` de shadPS4.
