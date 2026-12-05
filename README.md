@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://bloodborne-legendary-run.com"><img src="docs/images/blr-logo.png" alt="Bloodborne Legendary Run" width="128"></a>
+</p>
+
 <h1 align="center">Unrestricted summon</h1>
 
 <p align="center">
@@ -13,10 +17,14 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dbd9d5?labelColor=131718" alt="License: MIT"></a>
 </p>
 
+<p align="center"><img src="docs/images/banner.png" alt="Unrestricted summon — every NPC summon mark shows as long as the area's boss is alive: ring the Old Hunter Bell at every mark" width="100%"></p>
+
 <p align="center">
   Every NPC summon mark, as long as the area's boss is alive.<br>
   <b>No summon cap, no mark taking another's place, every hunter summonable again.</b>
 </p>
+
+<p align="center"><img src="docs/images/how-it-works.png" alt="In the game, a hunter's mark shows only with fewer than two summons present, no other hunter of the area summoned and the hunter's quest, rune or item terms met; with the mod, with the Old Hunter Bell and the area's boss alive, every mark shows, you ring at each, and each hunter is summonable again when the area reloads" width="100%"></p>
 
 In the game, an NPC hunter's summon mark shows only when a list of conditions holds: fewer than two summons present,
 no other hunter of the area already summoned, the hunter's quest at the right stage, sometimes a rune worn or an item
@@ -27,6 +35,8 @@ owned. With this mod, every mark of an area shows as long as its boss is alive:
 - **No cap, no rival marks** — summoning a hunter no longer hides the other marks: ring at each of them.
 - **Summon again** — a hunter who was summoned, died or went home is offered again each time the area reloads (death,
   return from the Hunter's Dream).
+
+<p align="center"><img src="docs/images/marks.png" alt="The 21 marks in 9 areas: each area's view, its boss and the hunters it offers" width="100%"></p>
 
 | Area | Boss | Hunters |
 |---|---|---|
@@ -49,6 +59,8 @@ quest ends and as the Beast Eater after, never both, as in the game. Chalice Dun
 > [what is still to be checked](docs/TECHNICAL.md#to-check-in-game).
 
 ## Install
+
+<p align="center"><img src="docs/images/install.png" alt="Install: extract the latest release outside bbport's mods folder, uninstall Madaras forever first, double-click install-bbport.cmd or drop the shadPS4 game folder onto install-shadps4.cmd, keep zz-bbmod last, then start the game" width="100%"></p>
 
 Requires **bbport** or **shadPS4** and Bloodborne PS4 (CUSA03173, patch 1.09). Pick **one target per game**: bbport
 also loads shadPS4's `<game>-mods` folder.
@@ -100,4 +112,7 @@ How it works, its safety checks and limits, what is still to be checked in game,
 ---
 
 <sub>Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony Interactive Entertainment.
-Bloodborne is a trademark of Sony Interactive Entertainment. Code under the [MIT license](LICENSE).</sub>
+Bloodborne is a trademark of Sony Interactive Entertainment. Code under the [MIT license](LICENSE). The illustrations
+show game imagery © FromSoftware / Sony Interactive Entertainment, via bloodborne-wiki.com, and the Bloodborne
+Legendary Run logo belongs to its project: neither is covered by the MIT license
+([credits](docs/images/CREDITS.md)).</sub>

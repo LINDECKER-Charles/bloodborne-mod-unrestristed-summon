@@ -197,4 +197,6 @@ is a trademark of Sony Interactive Entertainment. This repository contains **no 
 on your machine from your own copy of the game. The files it generates (the `unrestricted-summon` package, the
 `zz-bbmod` merge) contain FromSoftware data: do not redistribute them; link the mod's page instead.
 
-Code under the [MIT license](../LICENSE).
+Code under the [MIT license](../LICENSE). The illustrations show game imagery © FromSoftware / Sony Interactive
+Entertainment, via bloodborne-wiki.com, and the Bloodborne Legendary Run logo belongs to its project: neither is
+covered by the MIT license (see [docs/images/CREDITS.md](images/CREDITS.md)).
