@@ -45,8 +45,8 @@ internal static class PackageBuilder
     }
 
     /// <summary>
-    /// The events the mod adds to <paramref name="map"/>'s file: the reset event, then one mark event per spot, each
-    /// started by a line of event 0.
+    /// The events the mod adds to <paramref name="map"/>'s file: the reset event, the rearm event, then one mark event
+    /// per spot, each started by a line of event 0.
     /// </summary>
     internal static IReadOnlyList<EmevdEvent> Events(SummonMap map)
     {
@@ -55,6 +55,7 @@ internal static class PackageBuilder
         [
             new EmevdEvent(0, 0, map.EventIds.Select(id => EventCode.Start(0, id, 0))),
             ResetEvent.Build(map),
+            RearmEvent.Build(map),
             .. map.Spots.Select(spot => MarkEvent.Build(map, spot)),
         ];
     }

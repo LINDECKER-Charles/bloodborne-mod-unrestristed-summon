@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using Bloodborne.Formats;
 
 namespace UnrestrictedSummon.Events;
@@ -6,7 +7,8 @@ namespace UnrestrictedSummon.Events;
 /// Verifies, before anything is written, that the game is the one the mod was made for: in each map, the summon and
 /// mark events started as <see cref="SummonMap"/> says, each mark event driving the mark the mod takes over, and each
 /// summon answering the bell on the mark's flag alone (no summon count, no rival summon, nothing the mod does not
-/// drive). Another version of the game, or a mod that changed these events, is refused rather than guessed at.
+/// drive), then ending by itself soon after, so that the mod can start it again. Another version of the game, or a mod
+/// that changed these events, is refused rather than guessed at.
 /// </summary>
 internal static class GameCheck
 {
@@ -117,12 +119,12 @@ internal static class GameCheck
 
     /// <summary>
     /// The map's summon event as started for <paramref name="spot"/>: it must wait for the bell rung at the mark on exactly
-    /// the conditions the mod drives or keeps (bell, summon flags, mark, boss), then summon the spot's hunter.
+    /// the conditions the mod drives or keeps (bell, summon flags, mark, boss), summon the spot's hunter, then end by
+    /// itself before <see cref="RearmEvent"/> starts it again.
     /// </summary>
     private static IEnumerable<string> SummonProblems(SummonMap map, SummonSpot spot, EmevdEvent summon, EmevdEvent constructor)
     {
-        var start = EventCode.Start(spot.SummonSlot, map.SummonEvent, spot.SummonType, spot.Npc, spot.SummonPoint, spot.SummonedFlag,
-            spot.DismissedFlag, spot.MarkFlag, spot.BossDefeatedFlag, spot.ActionButton);
+        var start = map.SummonStart(spot);
         if (!constructor.Instructions.Any(start.SameAs))
         {
             yield return $"l'événement 0 ne lance plus l'invocation ({start}).";
@@ -148,7 +150,36 @@ internal static class GameCheck
             !instructions.Any(EventCode.IfGroup(EventCode.Main, true, GameIds.SummonGroup).SameAs))
         {
             yield return $"l'invocation n'invoque plus {hunter} sur ces conditions.";
+            yield break;
         }
+
+        if (SecondsAfterSummon(instructions) is not { } seconds || seconds >= RearmEvent.SettleSeconds)
+        {
+            yield return $"l'invocation ne se termine plus d'elle-même dans les {RearmEvent.SettleSeconds} s qui suivent l'invocation.";
+        }
+    }
+
+    /// <summary>
+    /// How long the summon event waits after its summon (<c>2003:51</c>) before it ends; <see langword="null"/> when it
+    /// does anything there but act and wait (a condition, a jump, a start over), and may still run when the mod starts it
+    /// again.
+    /// </summary>
+    internal static float? SecondsAfterSummon(IEnumerable<EmevdInstruction> instructions)
+    {
+        var seconds = 0f;
+        foreach (var instruction in instructions.SkipWhile(i => !i.Is(2003, 51)).Skip(1))
+        {
+            if (instruction.Is(1001, 0))
+            {
+                seconds += BinaryPrimitives.ReadSingleLittleEndian(instruction.Arguments.Span);
+            }
+            else if (instruction.Bank < 2000)
+            {
+                return null;
+            }
+        }
+
+        return seconds;
     }
 
     /// <summary>What the game's summon event waits for, once started for <paramref name="spot"/>.</summary>

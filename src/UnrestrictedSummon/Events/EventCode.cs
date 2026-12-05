@@ -69,8 +69,18 @@ internal static class EventCode
     /// <summary>1000:4 — ends the event and starts it over (m27 event 12704401).</summary>
     public static EmevdInstruction Restart() => new(1000, 4, Args.Of(w => w.Byte(1)));
 
+    /// <summary>1001:0 — waits <paramref name="seconds"/> seconds (m27 event 12704410, after the summon).</summary>
+    public static EmevdInstruction WaitSeconds(float seconds) => new(1001, 0, Args.Of(w => w.Float(seconds)));
+
     /// <summary>1001:1 — waits <paramref name="frames"/> frames (common event 9350).</summary>
     public static EmevdInstruction WaitFrames(int frames) => new(1001, 1, Args.Of(w => w.Int(frames)));
+
+    /// <summary>
+    /// 1003:1 — skips the next <paramref name="count"/> instructions when <paramref name="flag"/> is in
+    /// <paramref name="state"/> (m27 event 12704410, slot 1: skips 3 while Madaras is dismissed).
+    /// </summary>
+    public static EmevdInstruction SkipIfFlag(byte count, bool state, int flag) =>
+        new(1003, 1, Args.Of(w => w.Byte(count).Byte(state ? 1 : 0).Byte(0).Int(flag)));
 
     /// <summary>1003:101 — jumps to label <paramref name="label"/> when <paramref name="flag"/> is in <paramref name="state"/> (m27 event 12704401).</summary>
     public static EmevdInstruction GotoIfFlag(byte label, bool state, int flag) =>
@@ -133,6 +143,8 @@ internal static class EventCode
             _bytes.AddRange(buffer);
             return this;
         }
+
+        public Args Float(float value) => Int(BitConverter.SingleToInt32Bits(value));
 
         private void Align(int size)
         {

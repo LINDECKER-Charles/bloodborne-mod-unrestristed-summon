@@ -41,6 +41,9 @@ public sealed class EventCodeTests
             "0500000079362900413e2900a5dac100afdac100"
         },
         { "common 9350: wait 10 frames", Hex(EventCode.WaitFrames(10)), "0a000000" },
+        { "m27 12704410: wait 5 s after the summon", Hex(EventCode.WaitSeconds(5f)), "0000a040" },
+        { "m27 12704410: skip 3 while Madaras is dismissed", Hex(EventCode.SkipIfFlag(3, true, 12704431)), "03010000afdac100" },
+        { "m27 12704410: skip 1 while Henryk is summoned", Hex(EventCode.SkipIfFlag(1, true, 12704420)), "01010000a4dac100" },
     };
 
     [Theory]
@@ -61,7 +64,9 @@ public sealed class EventCodeTests
         Assert.Equal((3, 6), BankId(EventCode.IfMultiplayerState(1, 0)));
         Assert.Equal((3, 24), BankId(EventCode.IfActionButtonInArea(1, 1, 1)));
         Assert.Equal((1000, 4), BankId(EventCode.Restart()));
+        Assert.Equal((1001, 0), BankId(EventCode.WaitSeconds(1f)));
         Assert.Equal((1001, 1), BankId(EventCode.WaitFrames(1)));
+        Assert.Equal((1003, 1), BankId(EventCode.SkipIfFlag(1, true, 1)));
         Assert.Equal((1003, 101), BankId(EventCode.GotoIfFlag(0, true, 1)));
         Assert.Equal((1014, 3), BankId(EventCode.Label(3)));
         Assert.Equal((2003, 2), BankId(EventCode.SetFlag(1, true)));

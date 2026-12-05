@@ -39,6 +39,33 @@ public sealed class GameCheckTests
     }
 
     [Fact]
+    public void A_summon_event_that_starts_over_after_its_summon_is_refused()
+    {
+        // The mod starts the summon event again once the hunter is dismissed: by then it must have ended.
+        var map = SummonMap.ForbiddenWoods;
+        var events = GameCheck.ReadEvents(TestGame.Require(), map.EventsPath);
+
+        events.Find(map.SummonEvent)!.Instructions.Add(EventCode.Restart());
+
+        Assert.Contains(GameCheck.Problems(map, events), p => p.Contains("ne se termine plus d'elle-même", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void The_seconds_after_the_summon_are_its_timed_waits_and_nothing_else_may_follow_it()
+    {
+        EmevdInstruction[] tail =
+        [
+            EventCode.SummonNpc(5, 2700921, 2702913, 12704421, 12704431), EventCode.SetFlag(1, true), EventCode.WaitSeconds(5f),
+            EventCode.ShowMapSfx(1),
+        ];
+
+        Assert.Equal(5f, GameCheck.SecondsAfterSummon([EventCode.WaitSeconds(30f), .. tail]));
+        Assert.Null(GameCheck.SecondsAfterSummon([.. tail, EventCode.Restart()]));
+        Assert.Null(GameCheck.SecondsAfterSummon([.. tail, EventCode.IfGroup(EventCode.Main, true, 1)]));
+        Assert.Null(GameCheck.SecondsAfterSummon([.. tail, EventCode.WaitFrames(10)]));
+    }
+
+    [Fact]
     public void A_mark_started_with_other_flags_is_refused()
     {
         var map = SummonMap.HuntersNightmare;

@@ -43,6 +43,7 @@ public sealed class PackageBuilderTests : IDisposable
             Assert.Equal(map.EventIds.Select(id => EventCode.Start(0, id, 0)), starts, Same);
             Assert.DoesNotContain(starts, i => EventCode.Ends.Contains((i.Bank, i.Id)));
             AssertSameEvent(ResetEvent.Build(map), fragment.Find(map.ResetEventId)!);
+            AssertSameEvent(RearmEvent.Build(map), fragment.Find(map.RearmEventId)!);
             Assert.All(map.Spots, spot => AssertSameEvent(MarkEvent.Build(map, spot), fragment.Find(map.MarkEventId(spot))!));
         }
     }

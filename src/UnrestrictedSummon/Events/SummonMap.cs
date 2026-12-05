@@ -1,11 +1,12 @@
+using Bloodborne.Formats;
 using Bloodborne.Modding;
 
 namespace UnrestrictedSummon.Events;
 
 /// <summary>
 /// A map that offers NPC summons: its summon event (one, started once per hunter in its own slot), the marks it offers,
-/// and the ten of events the mod adds to its file (<see cref="ModIds"/>): <see cref="ResetEventId"/>, then one mark event
-/// per spot, in the order of <see cref="Spots"/>.
+/// and the ten of events the mod adds to its file (<see cref="ModIds"/>): <see cref="ResetEventId"/>,
+/// <see cref="RearmEventId"/>, then one mark event per spot, in the order of <see cref="Spots"/>.
 /// </summary>
 /// <param name="Map">The map, as its files are named (<c>m27_00_00_00</c>).</param>
 /// <param name="Place">The map's name, for messages.</param>
@@ -116,6 +117,9 @@ internal sealed record SummonMap(
     /// <summary>The mod's event that lets every hunter of the map be summoned again, when the map's events start over.</summary>
     public long ResetEventId => Events.First;
 
+    /// <summary>The mod's event that offers again a hunter whose phantom left, without waiting for a reload.</summary>
+    public long RearmEventId => Events.First + 1;
+
     /// <summary>The mod's mark event of <paramref name="spot"/>, which must be one of <see cref="Spots"/>.</summary>
     public long MarkEventId(SummonSpot spot)
     {
@@ -125,9 +129,20 @@ internal sealed record SummonMap(
             throw new ArgumentException($"{spot.Hunter} ({spot.MarkEvent}) n'est pas une marque de {Place}.", nameof(spot));
         }
 
-        return Events.First + 1 + index;
+        return Events.First + 2 + index;
     }
 
-    /// <summary>Every event the mod adds to the map's file: the reset event, then the mark events.</summary>
-    public IEnumerable<long> EventIds => [ResetEventId, .. Spots.Select(MarkEventId)];
+    /// <summary>Every event the mod adds to the map's file: the reset event, the rearm event, then the mark events.</summary>
+    public IEnumerable<long> EventIds => [ResetEventId, RearmEventId, .. Spots.Select(MarkEventId)];
+
+    /// <summary>
+    /// The line of event 0 that starts the map's summon event for <paramref name="spot"/>, in the spot's slot, with the
+    /// arguments its parameters copy in (<see cref="GameCheck"/> proves the game holds it).
+    /// </summary>
+    public EmevdInstruction SummonStart(SummonSpot spot)
+    {
+        ArgumentNullException.ThrowIfNull(spot);
+        return EventCode.Start(spot.SummonSlot, SummonEvent, spot.SummonType, spot.Npc, spot.SummonPoint, spot.SummonedFlag,
+            spot.DismissedFlag, spot.MarkFlag, spot.BossDefeatedFlag, spot.ActionButton);
+    }
 }

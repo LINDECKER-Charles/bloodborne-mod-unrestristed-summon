@@ -14,9 +14,10 @@ public sealed class CatalogTests
         foreach (var map in SummonMap.All)
         {
             var ids = map.EventIds.ToList();
-            Assert.Equal(map.Spots.Count + 1, ids.Distinct().Count());
+            Assert.Equal(map.Spots.Count + 2, ids.Distinct().Count());
             Assert.All(ids, id => Assert.True(map.Events.Contains(id), $"{id} hors de {map.Events}"));
             Assert.Equal(map.Events.First, map.ResetEventId);
+            Assert.Equal(map.Events.First + 1, map.RearmEventId);
             Assert.Equal(9980, map.Events.First % 10000);
             Assert.Equal(9, map.Events.Last - map.Events.First);
             // A map event is numbered after its area and block: 12309980 for m23_00, 12419980 for m24_01.
