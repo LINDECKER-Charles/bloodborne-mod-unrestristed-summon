@@ -25,8 +25,10 @@ rune portée ou un objet possédé. Avec ce mod, toutes les marques d'une zone a
 - **Marques visibles** — la marque de chaque chasseur apparaît tant que le boss de la zone vit et que tu possèdes la
   Cloche de chasseur du temps jadis, quels que soient la quête du chasseur, tes runes ou tes autres invocations.
 - **Ni plafond ni concurrence** — invoquer un chasseur ne fait plus disparaître les autres marques : sonne à chacune.
+  *Expérimental* : ce que fait le jeu au-delà de deux fantômes PNJ à la fois n'est pas encore vérifié.
 - **Réinvocation** — un chasseur invoqué, mort ou renvoyé est de nouveau proposé à chaque rechargement de la zone
-  (mort, retour du Rêve du chasseur).
+  (mort, retour du Rêve du chasseur). *Expérimental* : un chasseur dont le fantôme est mort est aussi reproposé une
+  dizaine de secondes plus tard, dans le même chargement, si le jeu accepte de le ramener.
 
 | Zone | Boss | Chasseurs |
 |---|---|---|
@@ -46,7 +48,8 @@ quels.
 
 > [!IMPORTANT]
 > **Version 0.1 : pas encore vérifiée en jeu.** L'outil, ses contrôles sur la version 1.09 et la fusion bbmod sont
-> testés ; ce que fait le moteur de plus de deux invocations de PNJ à la fois n'est pas encore connu. Voir
+> testés. Deux fonctionnalités sont **expérimentales**, car seul le jeu peut dire si elles marchent : plus de deux
+> fantômes PNJ à la fois, et la réinvocation d'un chasseur dans le même chargement après la mort de son fantôme. Voir
 > [ce qui reste à vérifier](docs/TECHNICAL.fr.md#à-vérifier-en-jeu).
 
 ## Installer
@@ -68,8 +71,9 @@ par-dessus les fichiers que charge le jeu. Windows seulement.
      `install-shadps4.cmd`.
 3. **Lance le jeu.** Sous bbport, garde `zz-bbmod` en dernier dans « Mods & patches ».
 
-[Madaras forever](https://github.com/LINDECKER-Charles/bloodborne-mod-madaras-forever) est compris dans ce mod et
-pilote les mêmes marques : l'outil refuse de s'installer tant qu'il est installé. Désinstalle-le d'abord.
+[Madaras forever](https://github.com/LINDECKER-Charles/bloodborne-mod-madaras-forever) peut rester installé : ce mod
+le comprend déjà. Ses fichiers prêts à l'emploi sous shadPS4 doivent partir d'abord
+([détails](docs/TECHNICAL.fr.md#avec-dautres-mods)).
 
 ## Désinstaller
 

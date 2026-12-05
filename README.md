@@ -25,8 +25,10 @@ owned. With this mod, every mark of an area shows as long as its boss is alive:
 - **Visible marks** — each hunter's mark shows while the area's boss lives and you own the Old Hunter Bell, whatever
   the hunter's quest, your runes or your other summons.
 - **No cap, no rival marks** — summoning a hunter no longer hides the other marks: ring at each of them.
+  *Experimental*: what the game does past two NPC phantoms at once is not checked yet.
 - **Summon again** — a hunter who was summoned, died or went home is offered again each time the area reloads (death,
-  return from the Hunter's Dream).
+  return from the Hunter's Dream). *Experimental*: a hunter whose phantom died is also offered again about ten seconds
+  later, in the same load, if the game agrees to bring them back.
 
 | Area | Boss | Hunters |
 |---|---|---|
@@ -44,8 +46,9 @@ Each mark keeps its own boss: it disappears once that boss is dead. Valtr shows 
 quest ends and as the Beast Eater after, never both, as in the game. Chalice Dungeons are left as they are.
 
 > [!IMPORTANT]
-> **Version 0.1: not yet checked in game.** The tool, its checks against patch 1.09 and the bbmod merge are tested;
-> what the engine does with more than two NPC summons at once is not known yet. See
+> **Version 0.1: not yet checked in game.** The tool, its checks against patch 1.09 and the bbmod merge are tested. Two
+> features are **experimental**, as only the game can tell whether they work: more than two NPC phantoms at once, and
+> summoning a hunter again in the same load after their phantom died. See
 > [what is still to be checked](docs/TECHNICAL.md#to-check-in-game).
 
 ## Install
@@ -66,8 +69,9 @@ The tool builds the mod from **your own dump** and merges it with your other
    - **shadPS4**: drop the game folder shadPS4 runs (the one holding `eboot.bin`) onto `install-shadps4.cmd`.
 3. **Start the game.** Under bbport, keep `zz-bbmod` last in "Mods & patches".
 
-[Madaras forever](https://github.com/LINDECKER-Charles/bloodborne-mod-madaras-forever) is included in this mod and
-drives the same marks: the tool refuses to install while it is installed. Uninstall it first.
+[Madaras forever](https://github.com/LINDECKER-Charles/bloodborne-mod-madaras-forever) can stay installed: this mod
+already includes it. Its ready-to-use files under shadPS4 must go first
+([details](docs/TECHNICAL.md#with-other-mods)).
 
 ## Uninstall
 

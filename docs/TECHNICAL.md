@@ -3,7 +3,8 @@
 <p><a href="../README.md">← README</a> · <b>English</b> · <a href="TECHNICAL.fr.md">Français</a></p>
 
 Tags: **[verified]** read in the game's files or proven by a test on them; **[hypothesis]** reasoned, not yet seen in
-game. Every identifier below comes from patch 1.09 (CUSA03173).
+game; **experimental**: a feature resting on a hypothesis that can only be settled in game. Every identifier below comes
+from patch 1.09 (CUSA03173).
 
 ## The game's summons **[verified]**
 
@@ -18,7 +19,8 @@ Each NPC summon of the game is two events, both started by event 0 of the map's 
 - **The summon event** (one per map, e.g. `12704410`, a slot per hunter). It waits for the bell owned, the hunter not
   summoned nor dismissed, **the mark's flag on**, the boss alive and the bell rung at the mark (`3:24`, action button in
   the hunter's area), then summons the hunter (`2003:51`), which raises "summoned", then "dismissed" when the phantom
-  leaves.
+  leaves. It then waits 5 s and ends: it never starts over by itself, and it ends at once when it starts with the boss
+  dead. After one summon, nothing answers the bell at that mark before the map's events start over.
 
 Every restriction the mod lifts lives in the mark event: the summon event counts nothing and knows no other hunter, it
 only reads the mark's flag. No event of the game, map or `common.emevd`, nor any talk script, ever lowers "summoned"
@@ -85,12 +87,44 @@ No game event lowers these flags. Whether the engine does on a reload is **[hypo
 if it does, the reset event only repeats it. Either way it assumes that no phantom is present when the map's events
 start, which a reload ensures by sending phantoms home.
 
+### A rearm event per map (experimental)
+
+It offers a hunter again once their phantom left (died, or the boss beaten), in the same load:
+
+```
+wait, in own world: one hunter of the map dismissed
+wait 10 s                                       ; the game's summon event ends 5 s after its summon
+for each hunter of the map, if dismissed:
+    lower "summoned" and "dismissed"
+    start the game's summon event of the hunter (2000:0: its slot, its arguments, the very line of event 0)
+start over
+```
+
+The mark comes back on the mod's conditions, and the game's summon event, started again, waits for the bell as at
+load. The game's summon is left as it is: the mod starts it, it does not copy it.
+
+- **Starting an ended event again**: the game does so. Common event 9350 (insight), over in a few frames, is started
+  in slot 0 when the player first meets the Blood-starved Beast (m23 `12301802`), then again when it dies (`12301800`)
+  **[verified]**. Beating it at the first meeting, in one load, is known to give the insight of both.
+- **The 10 s**: the game's summon event must have ended before it is started again. `GameCheck` refuses a game whose
+  summon event does anything after its summon but act and wait, or waits 10 s or more.
+- **At load**: the reset event lowers the flags. Should the rearm event see a hunter dismissed before that, it finds
+  them no longer dismissed 10 s later and does nothing.
+- **Boss beaten**: the phantoms leave, the rearm event starts the summon events again, and they end at once, the boss
+  being dead: no mark, no summon, as in the game.
+- **[hypothesis]** Whether `2003:51` brings back a hunter whose phantom died in this load: the game never does it, and
+  has no instruction to revive a character. If the engine refuses, the mark comes back and the bell brings no one
+  until the next reload.
+- **In practice**: a phantom that dies inside a boss arena cannot be summoned again before the fight ends, the fog
+  keeps the player in. The rearm serves phantoms that die on the way.
+
 ### Identifiers
 
-The mod reserves ten events per map, `1<area><block>9980-9989` (`ModIds.cs`): `…9980` is the reset event, `…9981` and
-up the mark events, in the order of `SummonMap.Spots`. Checked free in every map event file and every talk script of
-the game, and registered in the bbmod registry. No flag of its own: the mod only writes the game's mark flags,
-"summoned" and "dismissed" of the 21 hunters (tests `MarkEventTests`, `ResetEventTests`).
+The mod reserves ten events per map, `1<area><block>9980-9989` (`ModIds.cs`): `…9980` is the reset event, `…9981` the
+rearm event, `…9982` and up the mark events, in the order of `SummonMap.Spots`. Checked free in every map event file
+and every talk script of the game, and registered in the bbmod registry. No flag of its own: the mod only writes the
+game's mark flags, "summoned" and "dismissed" of the 21 hunters, and starts only the game's summon events, with their
+own line of event 0 (tests `MarkEventTests`, `ResetEventTests`, `RearmEventTests`).
 
 ## Safety
 
@@ -99,26 +133,50 @@ the game, and registered in the bbmod registry. No flag of its own: the mod only
   lines that start the mark and summon events with the catalogue's arguments; the game's mark event (once its
   parameters copy those arguments in) starting by lowering the mark, raising it and showing its effect on the
   "summoned", "dismissed" and boss flags; the summon event waiting on exactly the bell, "summoned", "dismissed", the
-  mark's flag, the boss and the bell rung at the mark, then summoning this hunter.
+  mark's flag, the boss and the bell rung at the mark, then summoning this hunter, then only acting and waiting less
+  than 10 s before it ends.
 - `DiscoveryTests` read every event file of the game: every NPC summon (`2003:51`) and every mark (effect shown with the
   bell owned) outside the Chalice Dungeons is in the catalogue, and none lives in `common.emevd`.
 - The merged files are tested: the game's events unchanged, event 0 longer by the mod's lines only.
-- [Madaras forever](https://github.com/LINDECKER-Charles/bloodborne-mod-madaras-forever) drives three of the same
-  marks: the tool refuses to install while its package (`madaras-forever`) is installed.
+
+## With other mods
+
+- **[Madaras forever](https://github.com/LINDECKER-Charles/bloodborne-mod-madaras-forever)**: both install together,
+  in either order. It adds to the Forbidden Woods, Byrgenwerth and the Hunter's Nightmare a mark event of its own
+  (`…9990`, beside this mod's `…9980-9989`) that shows Madaras' mark, the same flag and effect, to the League's master.
+  The merge keeps both mods' events and start lines, the game's unchanged: tested with a stand-in package
+  (`PackageBuilderTests`) **[verified]**. Its conditions are this mod's (bell, Madaras neither summoned nor dismissed,
+  boss alive, own world) and more: the League's master, the Impurity rune worn, fewer than two clients, no rival
+  summon, Madaras alive. So both show the mark, or this mod's alone; when Madaras forever's conditions stop holding
+  (rune taken off, a second phantom, Damian or Henriett summoned), it takes the mark away, and this mod's event, whose
+  own conditions include the mark's flag, shows it again at once: a blink of about 10 frames **[hypothesis]**, never a
+  loop. With this mod installed, Madaras forever adds nothing: it can stay, or go.
+  - Its ready-to-use archive (whole event files, not bbmod): under bbport, with `zz-bbmod` last in "Mods & patches",
+    its files are the merge's base and the merged files hold both mods' events (loaded after `zz-bbmod`, the merge
+    refuses). Under shadPS4, its files in `<game>-mods` were not written by bbmod and the merge refuses to replace
+    them: delete them first.
+- **[Repair Tool](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon)** (`gameparam`,
+  `common.emevd`, item texts, menu icons) and **[Auto-refill from Storage](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage)**
+  (`gameparam`): no file in common with this mod, which only adds to nine map event files, and no identifier: Repair
+  Tool's registered ten in m24_01 is `12419990-12419999`, this mod's `12419980-12419989`. bbmod mods that add to
+  `common.emevd`, the params or the lamps' and the Doll's scripts share no file with it either.
 
 ## Limits
 
-- **No second summon in the same load.** A hunter who died or went home is offered again when the map's events start
-  over (death, return from the Dream), not before: the game's summon event has already answered, and the game has no
-  instruction to revive a character. Whether `2003:51` could bring back a phantom that left is **[hypothesis]**, not
-  tried.
-- **More than two NPC phantoms**: the mod removes the game's condition; what the engine does with a third summon is
-  **[hypothesis]**.
+- **Summon again in the same load** (experimental): rests on the engine bringing back a hunter whose phantom died
+  (**[hypothesis]**, see [the rearm event](#a-rearm-event-per-map-experimental)). The mark comes back 10 s after the
+  phantom left. Should a hunter be summoned again and leave within those 10 s, their summon event may still be running
+  when the mod starts it again: what the engine then does is **[hypothesis]**; at worst the mark shows and the bell
+  brings no one until the next reload.
+- **More than two NPC phantoms** (experimental): the mod removes the game's condition; what the engine does with a
+  third summon is **[hypothesis]**.
 - **Quests**: a hunter is offered whatever the stage of their quest, also when their character in your world is dead or
   hostile (the summon is a character of its own). The game's events tied to a summon (`12404490` in m24_00,
   `12414470` and `12414490` in m24_01) run as usual.
 - **Chalice Dungeons**: not covered. Their summons are events shared by every layer (`m29`, `12906962`, `12906966`).
 - **First frames of a load**: until the game's mark event is stopped, it may show or hide a mark for 10 frames.
+- **With Madaras forever**: Madaras' mark blinks each time that mod's own conditions stop holding (see
+  [With other mods](#with-other-mods)).
 - **Seamless co-op**: `<game>-mods` event files win over the merge, as for every bbmod mod.
 
 ## To check in game
@@ -128,19 +186,27 @@ Version 0.1 is not checked in game yet. In this order, with the mod built from p
 1. **The game's mark event is stopped.** Forbidden Woods, Shadows of Yharnam alive: Henryk's and Madaras' marks both
    show. Summon Henryk: Madaras' mark stays (in the game alone, it goes). If it flickers, the stop failed and the
    safety net works; if it goes for good, report it.
-2. **More than two NPC phantoms.** Byrgenwerth (Damian, Madaras, Henryk) or the Hunter's Nightmare: summon them all.
-   Note how many come.
+2. **More than two NPC phantoms** (experimental). Byrgenwerth (Damian, Madaras, Henryk) or the Hunter's Nightmare:
+   summon them all. Note how many come, and whether the ones already there stay.
 3. **Valtr.** Hunter's Nightmare: one Valtr only before Ludwig, one before Laurence, the Master of the League while
    Valtr's quest is not over, the Beast Eater after.
-4. **Summon again.** Summon a hunter, die (or go to the Dream and back): the mark is back. Then without the mod: if the
-   mark also comes back, the engine lowers "summoned" and "dismissed" by itself and the reset event is redundant.
+4. **Summon again after a reload.** Summon a hunter, die (or go to the Dream and back): the mark is back, and the bell
+   brings the hunter. Then without the mod: if the hunter can be summoned again too, the
+   engine lowers "summoned" and "dismissed" by itself and the reset event is redundant.
 5. **Research Hall** (rest behaviour 0): same as 4.
 6. **Boss killed**: the marks of that boss no longer show, in any area.
 7. **Quests**: a hunter the game no longer offers (Madaras once Valtr's quest is over and the rune off, Alfred once his
    quest is over) shows and comes.
 8. **Uninstall**: the game's rules apply again.
-9. **Phantom that left** (for a later version): after a hunter dies, nothing brings them back before a reload; note
-   whether their mark shows again (it should not).
+9. **Summon again in the same load** (experimental). Summon a hunter and let their phantom die before the boss arena,
+   without dying yourself. Note which of these happens:
+   - the mark does not come back within about 10 s: the rearm event did not run;
+   - the mark comes back, but ringing the bell there is not offered or does nothing: the game's summon event was not
+     started again;
+   - the bell rings (sound, animation), no one comes: the engine does not bring back a hunter who died;
+   - the hunter comes, with full health: the feature works. Let them die once more: it should work again.
+10. **With Madaras forever** installed too, as the League's master, the Impurity rune worn: Madaras' mark shows in the
+    Forbidden Woods. Take the rune off: the mark blinks and stays. Summon him: he comes.
 
 ## Command line
 
