@@ -41,7 +41,12 @@ fusionné dans `zz-bbmod`), généré par un outil C# depuis les fichiers que le
 - Après modification : `dotnet build BloodborneUnrestrictedSummon.slnx` (warnings = erreurs) et
   `dotnet test BloodborneUnrestrictedSummon.slnx` (avec `BB_GAME_DIR` ou `gameDir` de `local.settings.json` vers le
   jeu, sinon les tests du jeu sont ignorés). Archive : `.\release\package.ps1` (dans `artifacts/`).
-- Release : une `<Version>` nouvelle arrivée sur `main` est publiée par la CI (tag `v*` immuable).
+- Publieur Nexus (`release/nexus`) : `python -m unittest discover --start-directory release/tests --top-level-directory .`
+  et `python -m release.nexus check --version <version>`.
+- Release : une `<Version>` nouvelle arrivée sur `main` est publiée par la CI (tag `v*` immuable). Le fichier Nexus
+  prêt à l'emploi (les neuf EMEVD fusionnés pour la 1.09) : `.\release\ready.ps1 -Version <version> -Game <dump>
+  -Upload` sur le poste, une fois la release publiée ; jamais en CI, jamais sur le dump ni son `-mods`. Page Nexus
+  864 (brouillon au 2026-12-05) : voir `docs/nexus/README.md`.
 
 ## commit
 
