@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Every mark</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="hunters.css">
+<style>
+  .scene { background-image: url("captures/areas/hunters-nightmare.png"); filter: saturate(0.45) sepia(0.12) brightness(0.45) blur(4px); transform: scale(1.04); }
+  .shade { background: linear-gradient(180deg, rgba(12, 14, 15, 0.88), rgba(12, 14, 15, 0.62) 50%, rgba(12, 14, 15, 0.92)); }
+
+  .plate-head { top: 74px; }
+  .plate-head .title { font-size: 80px; }
+
+  /* Les neuf zones, dans l'ordre du README : vue de la zone, boss, chasseurs et nombre de marques. */
+  .grid { position: absolute; left: 150px; right: 150px; top: 250px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; }
+  .area { display: flex; height: 214px; overflow: hidden; }
+  .area .view { flex: none; position: relative; width: 168px; background: #050606 center / cover no-repeat; filter: saturate(0.6) sepia(0.1) brightness(1.05); }
+  .area .view::after { content: ""; position: absolute; inset: 0; box-shadow: inset -46px 0 40px -18px rgba(8, 9, 10, 0.95), inset 0 0 40px rgba(0, 0, 0, 0.5); }
+  .area .body { flex: 1; min-width: 0; padding: 16px 16px 0 12px; }
+  .area h3 { min-width: 0; font-family: var(--display); font-weight: 500; font-size: 27px; line-height: 1.08; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .area .count { position: absolute; left: 14px; bottom: 8px; z-index: 1; font-family: var(--display); font-size: 38px; color: var(--ember-glow); text-shadow: 0 0 16px rgba(217, 130, 43, 0.5), 0 2px 10px #000; }
+  .area .boss { margin-top: 4px; font-size: 20px; font-weight: 300; font-style: italic; color: var(--ash); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .area .hunters { margin-top: 12px; display: flex; gap: 12px; }
+  .area .hunter { width: 88px; display: flex; flex-direction: column; align-items: center; }
+  .area .hunter .slot { width: 76px; height: 76px; border-color: rgba(201, 162, 94, 0.6); }
+  .area .hunter span { margin-top: 6px; font-size: 19px; color: var(--parchment); white-space: nowrap; }
+  .foot { position: absolute; left: 150px; right: 150px; bottom: 92px; font-size: 23px; font-weight: 300; color: var(--parchment); text-align: center; }
+</style>
+</head>
+<body>
+  <div class="scene"></div>
+  <div class="shade"></div>
+  <div class="content">
+    <header class="plate-head">
+      <div class="eyebrow">21 marks &middot; 9 areas &middot; Chalice Dungeons aside</div>
+      <h1 class="title">Every <em>mark</em></h1>
+    </header>
+    <section class="grid" id="grid"></section>
+    <p class="foot">Each mark keeps its own boss &middot; Valtr shows as the Master of the League or the Beast Eater, one at a time</p>
+  </div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="frame"><i></i><i></i><i></i><i></i></div>
+  <script>
+    // Catalogue of src/UnrestrictedSummon/Events/SummonMap.cs: area, view, bosses, hunters (face class, name), marks.
+    const areas = [
+      ["Central Yharnam", "captures/areas/central-yharnam.png", "Cleric Beast", [["gascoigne", "Gascoigne"], ["alfred", "Alfred"]], 2],
+      ["Cathedral Ward", "captures/areas/cathedral-ward.png", "Vicar Amelia", [["henriett", "Henriett"]], 1],
+      ["Old Yharnam", "captures/areas/old-yharnam.png", "Blood-starved Beast, Darkbeast Paarl", [["alfred", "Alfred"], ["antal", "Antal"], ["yamamura", "Yamamura"]], 3],
+      ["Forbidden Woods", "captures/areas/forbidden-woods.png", "Shadows of Yharnam", [["henryk", "Henryk"], ["madaras", "Madaras"]], 2],
+      ["Byrgenwerth", "captures/areas/byrgenwerth.png", "Rom", [["damian", "Damian"], ["madaras", "Madaras"], ["henryk", "Henryk"]], 3],
+      ["Yahar'gul", "captures/areas/yahargul.png", "The One Reborn", [["yamamura", "Yamamura"], ["antal", "Antal"]], 2],
+      ["Upper Cathedral Ward", "captures/areas/upper-cathedral-ward.png", "Ebrietas", [["damian", "Damian"]], 1],
+      ["Hunter's Nightmare", "captures/areas/hunters-nightmare.png", "Ludwig, Laurence", [["henriett", "Henriett"], ["valtr", "Valtr"], ["madaras", "Madaras"]], 6],
+      ["Research Hall", "captures/areas/research-hall.png", "Living Failures", [["yamamura", "Yamamura"]], 1],
+    ];
+    const grid = document.getElementById("grid");
+    for (const [name, view, boss, hunters, marks] of areas) {
+      const faces = hunters.map(([face, who]) => `<div class="hunter"><div class="slot face ${face}"></div><span>${who}</span></div>`).join("");
+      grid.insertAdjacentHTML("beforeend",
+        `<div class="area panel"><div class="view" style="background-image:url('${view}')"><span class="count">&times;${marks}</span></div>` +
+        `<div class="body"><h3>${name}</h3>` +
+        `<div class="boss">${boss}</div><div class="hunters">${faces}</div></div></div>`);
+    }
+  </script>
+</body>
+</html>

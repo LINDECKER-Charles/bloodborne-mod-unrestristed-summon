@@ -280,4 +280,6 @@ une marque de Sony Interactive Entertainment. Ce dépôt ne contient **aucun fic
 sur ta machine depuis ta propre copie du jeu. Les fichiers qu'il génère (le paquet `unrestricted-summon`, la fusion
 `zz-bbmod`) contiennent des données de FromSoftware : ne les redistribue pas ; donne plutôt le lien de la page du mod.
 
-Code sous [licence MIT](../LICENSE).
+Code sous [licence MIT](../LICENSE). Les illustrations montrent des images du jeu © FromSoftware / Sony Interactive
+Entertainment, via bloodborne-wiki.com, et le logo de Bloodborne Legendary Run appartient à son projet : ni les unes ni
+l'autre ne relèvent de la licence MIT (voir [docs/images/CREDITS.md](images/CREDITS.md)).

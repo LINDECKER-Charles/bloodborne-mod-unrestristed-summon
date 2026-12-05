@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://bloodborne-legendary-run.com"><img src="docs/images/blr-logo.png" alt="Bloodborne Legendary Run" width="128"></a>
+</p>
+
 <h1 align="center">Unrestricted summon</h1>
 
 <p align="center">
@@ -13,10 +17,14 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-dbd9d5?labelColor=131718" alt="Licence : MIT"></a>
 </p>
 
+<p align="center"><img src="docs/images/banner.png" alt="Unrestricted summon — toutes les marques d'invocation de PNJ apparaissent tant que le boss de la zone est en vie : sonne la Cloche de chasseur du temps jadis à chacune" width="100%"></p>
+
 <p align="center">
   Toutes les marques d'invocation de PNJ, tant que le boss de la zone est en vie.<br>
   <b>Plus de plafond, plus de marque qui en chasse une autre, chaque chasseur de nouveau invocable.</b>
 </p>
+
+<p align="center"><img src="docs/images/how-it-works.png" alt="Dans le jeu, la marque d'un chasseur n'apparaît qu'avec moins de deux invocations présentes, aucun autre chasseur de la zone invoqué et la quête, la rune ou l'objet du chasseur au rendez-vous ; avec le mod, avec la Cloche de chasseur du temps jadis et le boss de la zone en vie, toutes les marques apparaissent, tu sonnes à chacune, et chaque chasseur est de nouveau invocable au rechargement de la zone" width="100%"></p>
 
 Dans le jeu, la marque d'invocation d'un chasseur PNJ n'apparaît que si une liste de conditions tient : moins de deux
 invocations présentes, aucun autre chasseur de la zone déjà invoqué, la quête du chasseur au bon stade, parfois une
@@ -29,6 +37,8 @@ rune portée ou un objet possédé. Avec ce mod, toutes les marques d'une zone a
 - **Réinvocation** — un chasseur invoqué, mort ou renvoyé est de nouveau proposé à chaque rechargement de la zone
   (mort, retour du Rêve du chasseur). *Expérimental* : un chasseur dont le fantôme est mort est aussi reproposé une
   dizaine de secondes plus tard, dans le même chargement, si le jeu accepte de le ramener.
+
+<p align="center"><img src="docs/images/marks.png" alt="Les 21 marques dans 9 zones : la vue de chaque zone, son boss et les chasseurs qu'elle propose" width="100%"></p>
 
 | Zone | Boss | Chasseurs |
 |---|---|---|
@@ -53,6 +63,8 @@ quels.
 > [ce qui reste à vérifier](docs/TECHNICAL.fr.md#à-vérifier-en-jeu).
 
 ## Installer
+
+<p align="center"><img src="docs/images/install.png" alt="Installer : extraire la dernière release hors du dossier mods de bbport, Madaras forever peut rester installé, double-cliquer install-bbport.cmd ou glisser le dossier du jeu shadPS4 sur install-shadps4.cmd, garder zz-bbmod en dernier, puis lancer le jeu" width="100%"></p>
 
 Il faut **bbport** ou **shadPS4** et Bloodborne PS4 (CUSA03173, version 1.09). Choisis **une seule cible par jeu** :
 bbport charge aussi le dossier `<jeu>-mods` de shadPS4.
@@ -108,4 +120,7 @@ Fonctionnement, contrôles et limites, ce qui reste à vérifier en jeu, ligne d
 ---
 
 <sub>Projet de fan non officiel, ni affilié ni approuvé par FromSoftware ou Sony Interactive Entertainment.
-Bloodborne est une marque de Sony Interactive Entertainment. Code sous [licence MIT](LICENSE).</sub>
+Bloodborne est une marque de Sony Interactive Entertainment. Code sous [licence MIT](LICENSE). Les illustrations
+montrent des images du jeu © FromSoftware / Sony Interactive Entertainment, via bloodborne-wiki.com, et le logo de
+Bloodborne Legendary Run appartient à son projet : ni les unes ni l'autre ne relèvent de la licence MIT
+([crédits](docs/images/CREDITS.md)).</sub>
