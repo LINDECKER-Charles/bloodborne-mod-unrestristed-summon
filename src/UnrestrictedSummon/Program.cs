@@ -31,7 +31,6 @@ install.SetAction(result => Run(() =>
     var staging = Directory.CreateTempSubdirectory("bb-unrestricted-summon-");
     try
     {
-        Superseded.Check(target.InstalledPackages().Select(p => p.Id));
         var report = target.Install(PackageBuilder.Build(game, staging.FullName));
         Console.WriteLine($"Installé : {report.OutputRoot}");
         foreach (var warning in report.Warnings)

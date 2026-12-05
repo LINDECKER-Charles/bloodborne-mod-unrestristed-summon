@@ -72,6 +72,35 @@ public sealed class PackageBuilderTests : IDisposable
     }
 
     [Fact]
+    public void Madaras_forever_merges_beside_the_mod_and_each_keeps_its_events()
+    {
+        var game = TestGame.Require();
+        var ours = ModPackage.Load(PackageBuilder.Build(game, _out.FullName));
+        var madaras = ModPackage.Load(MadarasForever(game, _out.FullName));
+
+        var merged = Merger.Merge([ours, madaras], new DumpBases(game));
+
+        Assert.Equal(SummonMap.All.Select(m => m.EventsPath).Order(), merged.Files.Keys.Order());
+        foreach (var map in SummonMap.All)
+        {
+            var original = GameCheck.ReadEvents(game, map.EventsPath);
+            var events = Emevd.Read(Dcx.Decompress(merged.Files[map.EventsPath]).Body);
+            var theirs = OtherMods.MadarasForever.Where(m => m.Map == map).Select(m => m.Events.First);
+            long[] mods = [.. theirs, .. map.EventIds];
+
+            Assert.Equal(original.Events.Select(e => e.Id).Concat(mods).Order(), events.Events.Select(e => e.Id).Order());
+            Assert.All(original.Events.Where(e => e.Id != 0), e => AssertSameGameEvent(e, events.Find(e.Id)!));
+            Assert.All(map.Spots, spot => AssertSameEvent(MarkEvent.Build(map, spot), events.Find(map.MarkEventId(spot))!));
+            var gameLines = original.Find(0)!.Instructions;
+            var constructor = events.Find(0)!.Instructions;
+            Assert.Equal(gameLines, constructor.Take(gameLines.Count), Same);
+            var added = constructor.Skip(gameLines.Count).ToList();
+            Assert.Equal(mods.Length, added.Count);
+            Assert.All(mods, id => Assert.Single(added, line => line.SameAs(EventCode.Start(0, id, 0))));
+        }
+    }
+
+    [Fact]
     public void Rebuilding_replaces_the_package_but_never_a_foreign_folder()
     {
         var game = TestGame.Require();
@@ -84,6 +113,34 @@ public sealed class PackageBuilderTests : IDisposable
         File.WriteAllText(Path.Combine(folder, "notes.txt"), "à l'utilisateur");
         Assert.Throws<ModException>(() => PackageBuilder.Build(game, _out.FullName));
         Assert.True(File.Exists(Path.Combine(folder, "notes.txt")));
+    }
+
+    /// <summary>
+    /// A stand-in for the <c>madaras-forever</c> package as its tool writes it: in each of its maps, a mark event that
+    /// drives Madaras' own mark (the one this mod drives too), started by a line of event 0, and its registered tens.
+    /// </summary>
+    private static string MadarasForever(GameInstall game, string outRoot)
+    {
+        var folder = Path.Combine(outRoot, "madaras-forever");
+        foreach (var (map, tens) in OtherMods.MadarasForever)
+        {
+            var id = tens.First;
+            var madaras = map.Spots.Single(s => s.Hunter == "Younger Madaras Twin");
+            var fragment = GameCheck.ReadEvents(game, map.EventsPath);
+            fragment.Events.Clear();
+            fragment.Events.Add(new EmevdEvent(0, 0, [EventCode.Start(0, id, 0)]));
+            fragment.Events.Add(new EmevdEvent(id, map.RestBehavior,
+                [EventCode.WaitFrames(MarkEvent.SettleFrames), EventCode.SetFlag(madaras.MarkFlag, true), EventCode.ShowMapSfx(madaras.MarkSfx)]));
+            var path = Path.Combine(folder, "events", $"{map.Map}.emevd");
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllBytes(path, fragment.Write());
+        }
+
+        var manifest = new ModManifest(BbmodStandard.Version, "madaras-forever", "Madaras forever", "1.0.0", 0,
+            new Reservations([], [.. OtherMods.MadarasForever.Select(m => m.Events)], []),
+            [.. OtherMods.MadarasForever.Select(m => new EmevdPatch(m.Map.EventsPath, $"events/{m.Map.Map}.emevd"))]);
+        File.WriteAllText(Path.Combine(folder, BbmodStandard.ManifestFileName), manifest.ToJson());
+        return folder;
     }
 
     private static void AssertSameGameEvent(EmevdEvent expected, EmevdEvent actual)

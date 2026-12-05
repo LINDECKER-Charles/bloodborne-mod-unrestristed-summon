@@ -29,6 +29,14 @@ public sealed class CatalogTests
     }
 
     [Fact]
+    public void The_mods_tens_overlap_none_of_the_other_mods_in_the_same_files()
+    {
+        var others = OtherMods.MadarasForever.Append(OtherMods.RepairTool).Select(o => o.Events).ToList();
+
+        Assert.All(ModIds.Events, ours => Assert.DoesNotContain(others, ours.Overlaps));
+    }
+
+    [Fact]
     public void The_catalog_holds_every_summon_once()
     {
         var spots = SummonMap.All.SelectMany(m => m.Spots).ToList();
