@@ -266,12 +266,14 @@ dotnet run --project src/UnrestrictedSummon -- status bbport
 | `lib/bloodborne-formats` | Sous-module ([bloodborne-formats](https://github.com/LINDECKER-Charles/bloodborne-formats)) : les formats du jeu (`Bloodborne.Formats`) et le standard bbmod (`Bloodborne.Modding`). |
 | `src/UnrestrictedSummon/Events` | Le catalogue des invocations, les événements du mod, le contrôle du jeu et les identifiants sur lesquels ils reposent. |
 | `src/UnrestrictedSummon/Packaging` | Le paquet bbmod (`unrestricted-summon`). |
-| `src/UnrestrictedSummon/Deployment` | Trouver bbport, son jeu et son dossier des mods ; les paquets que ce mod remplace. |
-| `release/` | Empaquetage de la release (`package.ps1`) et les fichiers livrés à côté de l'exécutable. |
+| `src/UnrestrictedSummon/Deployment` | Trouver bbport, son jeu et son dossier des mods. |
+| `release/` | Empaquetage de la release (`package.ps1`) et les fichiers livrés à côté de l'exécutable ; le fichier prêt à l'emploi (`ready.ps1`) et son publieur Nexus Mods (`nexus/`). |
 
 `release/package.ps1` construit l'archive Windows autonome dans `artifacts/` ; la CI la construit à chaque push et
-pull request, et la publie en release GitHub quand la version change sur `main`. Voir
-[CONTRIBUTING.md](../CONTRIBUTING.md#releases).
+pull request, et la publie en release GitHub quand la version change sur `main`. Le fichier prêt à l'emploi (les neuf
+fichiers d'événements fusionnés pour la 1.09) demande le jeu : `release/ready.ps1` le construit sur le poste du
+mainteneur avec l'outil attesté de cette release et l'ajoute à la release, d'où il part sur Nexus Mods. Voir
+[CONTRIBUTING.md](../CONTRIBUTING.md#releases) et [docs/nexus/README.md](nexus/README.md).
 
 ## Mentions légales
 

@@ -249,12 +249,14 @@ dotnet run --project src/UnrestrictedSummon -- status bbport
 | `lib/bloodborne-formats` | Submodule ([bloodborne-formats](https://github.com/LINDECKER-Charles/bloodborne-formats)): the game's formats (`Bloodborne.Formats`) and the bbmod standard (`Bloodborne.Modding`). |
 | `src/UnrestrictedSummon/Events` | The catalogue of summons, the mod's events, the game check and the identifiers they rely on. |
 | `src/UnrestrictedSummon/Packaging` | The bbmod package (`unrestricted-summon`). |
-| `src/UnrestrictedSummon/Deployment` | Finding bbport, its game and its mods folder; the packages this mod supersedes. |
-| `release/` | Release packaging (`package.ps1`) and the files shipped next to the executable. |
+| `src/UnrestrictedSummon/Deployment` | Finding bbport, its game and its mods folder. |
+| `release/` | Release packaging (`package.ps1`) and the files shipped next to the executable; the ready-to-use file (`ready.ps1`) and its Nexus Mods publisher (`nexus/`). |
 
 `release/package.ps1` builds the self-contained Windows archive into `artifacts/`; CI builds it on every push and
-pull request, and publishes it as a GitHub release when the version changes on `main`. See
-[CONTRIBUTING.md](../CONTRIBUTING.md#releases).
+pull request, and publishes it as a GitHub release when the version changes on `main`. The ready-to-use file (the
+nine merged event files for patch 1.09) needs the game: `release/ready.ps1` builds it on the maintainer's PC with that
+release's attested tool and adds it to the release, from where it goes to Nexus Mods. See
+[CONTRIBUTING.md](../CONTRIBUTING.md#releases) and [docs/nexus/README.md](nexus/README.md).
 
 ## Legal
 

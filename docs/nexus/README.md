@@ -78,7 +78,7 @@ proposée par défaut est `1` : toujours saisir celle de `Directory.Build.props`
 | File version | `0.1.0`, saisie à la main (jamais `1`) |
 | Description | contenu de `ready-description.txt` |
 | Set as primary file for download | coché : le bouton *Manual* de la page donne ce fichier |
-| Mod manager download | **désactivé** : l'installation se fait à la main (extraction pour bbport, copie pour shadPS4) |
+| Mod manager download | absent du nouveau formulaire : rien à régler (l'installation se fait à la main) |
 
 Puis reporter `page`, `modId` et `fileId` dans `release/nexus.json` : `modId` (*Unique Mod ID*) et `fileId` (*File
 ID*) sont les identifiants de l'onglet *Advanced* du fichier (Manage → Files → ⋮ → Advanced) ; `modId` n'est pas le
@@ -107,7 +107,8 @@ Les captures du jeu (© FromSoftware / SIE, via bloodborne-wiki.com) ne sont pas
 
 ## Requirements, permissions, tags
 
-- **Off-site requirements** : bbport et shadPS4 (<https://github.com/shadps4-emu/shadPS4>), « l'un ou l'autre ».
+- **Requirements** : aucun déclaré, comme la page 861 (le nouveau formulaire ne propose que des fichiers d'autres mods
+  ou des DLC) ; la description dit bbport ou shadPS4.
 - **Permissions & credits** (le code est sous MIT) :
   - upload ailleurs, modification, conversion, réutilisation du code : autorisés avec crédit ;
   - à préciser dans *Credits* : « Ne pas réuploader le fichier prêt à l'emploi ni les fichiers générés (`.dcx`) : ils

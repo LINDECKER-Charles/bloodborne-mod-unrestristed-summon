@@ -44,16 +44,23 @@ proving it was built by this repository's `CI` workflow from the tagged commit. 
 gh attestation verify bb-unrestricted-summon-<version>-win-x64.zip --repo LINDECKER-Charles/bloodborne-mod-unrestristed-summon
 ```
 
-The attestation works on any byte-identical copy of the archive. The archives of CI runs that are not releases carry
-no attestation.
+The attestation is for the tool's archive on the GitHub release, and works on any byte-identical copy of it. The
+ready-to-use file (`bb-unrestricted-summon-<version>-ready-1.09.zip`, on the GitHub release and on Nexus Mods) has no
+attestation of its own, so `gh attestation verify` does not apply to it: the maintainer builds it from patch 1.09 with
+the attested tool of the same release and uploads it with its SHA-256; it contains no executable. The archives of CI
+runs that are not releases carry no attestation.
 
 ## How the repository protects itself
 
 - **Dependencies**: Dependabot alerts and security updates, and weekly version updates for NuGet packages and GitHub
   Actions (`.github/dependabot.yml`). The build fails on any NuGet package with a known vulnerability, direct or
   transitive (NuGet audit, warnings as errors). Packages come from nuget.org only (`nuget.config`).
-- **Code**: CodeQL analyses the C# code and the workflows on every push and pull request, and weekly.
+- **Code**: CodeQL analyses the C# code, the Nexus Mods publisher (Python) and the workflows on every push and pull
+  request, and weekly.
 - **Pipeline**: actions pinned by commit SHA, read-only tokens by default, no credentials left in the checkout. The
   archive is built with a read-only token; only the publishing job, which runs none of the repository's code, can
-  write and sign. Release tags are immutable.
-- **Secrets**: the tool needs none and the repository holds none. Secret scanning with push protection is on.
+  write and sign. Release tags are immutable. The `Nexus Mods` workflow sends the ready-to-use file of the GitHub
+  release, checked against its published SHA-256, with a read-only token and the Python standard library only.
+- **Secrets**: the tool needs none and the repository holds none. The Nexus Mods API key, once set, is a secret of the
+  `nexus-mods` environment, which only `main` can deploy to: pull requests never see it. Secret scanning with push
+  protection is on.
