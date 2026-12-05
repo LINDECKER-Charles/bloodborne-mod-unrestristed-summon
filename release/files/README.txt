@@ -6,14 +6,15 @@ https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon
 Every NPC summon mark of the game shows as long as the area's boss is alive and you own the Old Hunter Bell, whatever
 the hunter's quest, your runes or your other summons: no summon cap, no mark hidden by another hunter's summon. A
 hunter who was summoned, died or went home is offered again each time the area reloads. Chalice Dungeons are left as
-they are. Version 0.1: not yet checked in game (see the GitHub page).
+they are. Version 0.1: not yet checked in game (see the GitHub page). Experimental: more than two NPC phantoms at once,
+and a hunter offered again in the same load, about ten seconds after their phantom died.
 
 This archive holds a tool, not game files. It builds the mod on your machine from YOUR OWN copy of Bloodborne
 (PS4 CUSA03173, patch 1.09), for bbport or shadPS4. The mod is a bbmod package: the tool merges it with your other
 bbmod mods into the zz-bbmod folder.
 
 INSTALL
-  If Madaras forever is installed, uninstall it first: this mod includes it, and the tool refuses to install over it.
+  Madaras forever can stay installed: this mod includes it. Under shadPS4, delete its ready-to-use files first.
   Close the game. Double-click install-bbport.cmd (bbport) or install-shadps4.cmd (shadPS4), then start the game.
   bbport: the tool finds bbport above the game its launcher plays and shows the folders it uses. Not found? Drop your
   bbport folder (the one holding Bloodborne.exe) onto the .cmd file. Keep zz-bbmod last in "Mods & patches".
@@ -40,15 +41,16 @@ Toutes les marques d'invocation de PNJ du jeu apparaissent tant que le boss de l
 la Cloche de chasseur du temps jadis, quels que soient la quête du chasseur, tes runes ou tes autres invocations : plus
 de plafond, plus de marque qui disparaît parce qu'un autre chasseur est invoqué. Un chasseur invoqué, mort ou renvoyé
 est de nouveau proposé à chaque rechargement de la zone. Les donjons des calices restent tels quels. Version 0.1 : pas
-encore vérifiée en jeu (voir la page GitHub).
+encore vérifiée en jeu (voir la page GitHub). Expérimental : plus de deux fantômes PNJ à la fois, et un chasseur
+reproposé dans le même chargement, une dizaine de secondes après la mort de son fantôme.
 
 Cette archive contient un outil, pas de fichier du jeu. Il construit le mod sur ta machine depuis TA PROPRE copie de
 Bloodborne (PS4 CUSA03173, version 1.09), pour bbport ou shadPS4. Le mod est un paquet bbmod : l'outil le fusionne
 avec tes autres mods bbmod dans le dossier zz-bbmod.
 
 INSTALLER
-  Si Madaras forever est installé, désinstalle-le d'abord : ce mod le comprend, et l'outil refuse de s'installer
-  par-dessus.
+  Madaras forever peut rester installé : ce mod le comprend. Sous shadPS4, supprime d'abord ses fichiers prêts à
+  l'emploi.
   Ferme le jeu. Double-clique install-bbport.cmd (bbport) ou install-shadps4.cmd (shadPS4), puis lance le jeu.
   bbport : l'outil trouve bbport au-dessus du jeu que lance son launcher et affiche les dossiers retenus.
   Introuvable ? Glisse ton dossier bbport (celui qui contient Bloodborne.exe) sur le .cmd. Garde zz-bbmod en dernier
