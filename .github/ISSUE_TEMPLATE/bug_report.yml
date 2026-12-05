@@ -32,13 +32,15 @@ body:
       description: The step of [To check in game](https://github.com/LINDECKER-Charles/bloodborne-mod-unrestristed-summon/blob/main/docs/TECHNICAL.md#to-check-in-game) that does not hold for you, if any. None for an issue with the tool itself.
       options:
         - 1. The game's mark event is stopped
-        - 2. More than two NPC phantoms
+        - 2. More than two NPC phantoms (experimental)
         - 3. Valtr
-        - 4. Summon again
+        - 4. Summon again after a reload
         - 5. Research Hall
         - 6. Boss killed
         - 7. Quests
         - 8. Uninstall
+        - 9. Summon again in the same load (experimental)
+        - 10. With Madaras forever
   - type: textarea
     id: what
     attributes:
