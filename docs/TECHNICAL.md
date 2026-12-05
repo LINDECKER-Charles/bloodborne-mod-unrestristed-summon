@@ -249,7 +249,7 @@ dotnet run --project src/UnrestrictedSummon -- status bbport
 | `lib/bloodborne-formats` | Submodule ([bloodborne-formats](https://github.com/LINDECKER-Charles/bloodborne-formats)): the game's formats (`Bloodborne.Formats`) and the bbmod standard (`Bloodborne.Modding`). |
 | `src/UnrestrictedSummon/Events` | The catalogue of summons, the mod's events, the game check and the identifiers they rely on. |
 | `src/UnrestrictedSummon/Packaging` | The bbmod package (`unrestricted-summon`). |
-| `src/UnrestrictedSummon/Deployment` | Finding bbport, its game and its mods folder; the packages this mod supersedes. |
+| `src/UnrestrictedSummon/Deployment` | Finding bbport, its game and its mods folder. |
 | `release/` | Release packaging (`package.ps1`) and the files shipped next to the executable. |
 
 `release/package.ps1` builds the self-contained Windows archive into `artifacts/`; CI builds it on every push and
