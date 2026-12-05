@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How it works</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="hunters.css">
+<style>
+  .scene { background-image: url("captures/areas/cathedral-ward.png"); filter: saturate(0.45) sepia(0.12) brightness(0.6) blur(3px); transform: scale(1.03); }
+  .shade { background: linear-gradient(180deg, rgba(12, 14, 15, 0.85), rgba(12, 14, 15, 0.6) 45%, rgba(12, 14, 15, 0.9)); }
+
+  .plate-head { top: 74px; }
+  .plate-head .title { font-size: 80px; }
+
+  /* Deux bandes : ce qui cache les marques dans le jeu, puis ce que le mod garde et rend. */
+  .band { position: absolute; left: 150px; right: 150px; }
+  .band.lock { top: 236px; }
+  .band.mod { top: 548px; }
+  .band-head { display: flex; align-items: center; gap: 22px; height: 34px; }
+  .band-head .eyebrow { white-space: nowrap; }
+  .band.lock .band-head .eyebrow { color: #c25050; }
+  .band-head .rule { flex: 1; height: 1px; background: var(--hairline-strong); }
+  .cards { margin-top: 14px; display: grid; gap: 28px; }
+  .lock .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mod .cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr); }
+
+  .cards .panel { display: flex; flex-direction: column; overflow: hidden; }
+  .lock .panel { flex-direction: row; height: 230px; }
+  .mod .panel { height: 370px; }
+  .shot { position: relative; flex: 1; background: #050606 center / cover no-repeat; filter: saturate(0.6) sepia(0.1) brightness(1.1); }
+  .shot::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 -50px 46px -20px rgba(8, 9, 10, 0.95), inset 0 0 50px rgba(0, 0, 0, 0.5); }
+  .lock .shot { flex: none; width: 200px; }
+  .lock .shot::after { box-shadow: inset -50px 0 46px -20px rgba(8, 9, 10, 0.95), inset 0 0 50px rgba(0, 0, 0, 0.5); }
+
+  /* Une marque cachée : le chasseur éteint, en lettres de sang. */
+  .shot.gone { filter: saturate(0.3) sepia(0.1) brightness(0.5); }
+  .gone-label { position: absolute; left: 0; width: 200px; top: 84px; text-align: center; z-index: 1;
+    font-family: var(--display); font-size: 29px; line-height: 1.25; letter-spacing: 0.12em; text-transform: uppercase; color: #b81414;
+    text-shadow: 0 0 22px rgba(138, 3, 3, 0.9), 0 2px 10px #000; }
+
+  /* Deux fantômes déjà là : la place est prise. */
+  .shot.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; filter: saturate(0.3) sepia(0.1) brightness(0.5); background: #050606; }
+  .shot.pair div { background-size: auto 150%; }
+
+  /* Objet du jeu sur un puits sombre, comme dans les menus. */
+  .shot.well { display: flex; align-items: center; justify-content: center; filter: none;
+    background: radial-gradient(ellipse at 50% 45%, #241d19, #070808 72%); }
+  .shot.well .slot { position: relative; z-index: 1; width: 170px; height: 170px; padding: 8px; border-color: rgba(201, 162, 94, 0.85);
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8), 0 0 46px rgba(201, 162, 94, 0.38), var(--shadow-panel); }
+
+  /* Toutes les marques d'une zone côte à côte. */
+  .shot.marks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; filter: none; background: #050606; }
+  .shot.marks div { background-size: auto 140%; }
+
+  .text { flex: none; padding: 16px 24px 0; }
+  .mod .text { height: 142px; }
+  .lock .text { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 22px 0 8px; }
+  .lock .text h4 { font-size: 31px; }
+  .text h4 { font-family: var(--display); font-weight: 500; font-size: 32px; line-height: 1.15; }
+  .text p { margin-top: 8px; font-size: 25px; font-weight: 300; line-height: 1.28; color: var(--parchment); }
+</style>
+</head>
+<body>
+  <div class="scene"></div>
+  <div class="shade"></div>
+  <div class="content">
+    <header class="plate-head">
+      <div class="eyebrow">NPC summon marks</div>
+      <h1 class="title">How it <em>works</em></h1>
+    </header>
+
+    <section class="band lock">
+      <div class="band-head"><span class="eyebrow">In the game &middot; a mark shows only if&hellip;</span><span class="rule"></span></div>
+      <div class="cards">
+        <div class="panel">
+          <div class="shot pair"><div class="face henryk"></div><div class="face damian"></div></div>
+          <div class="gone-label">Full</div>
+          <div class="text">
+            <h4>Fewer than two summons</h4>
+            <p>are already with you</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="shot gone face yamamura"></div>
+          <div class="gone-label">No<br>summon</div>
+          <div class="text">
+            <h4>No other hunter</h4>
+            <p>of the area was summoned</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="shot face madaras" style="background-size: auto 130%;"></div>
+          <div class="text">
+            <h4>Quest, rune, item</h4>
+            <p>the hunter's own terms are met</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band mod">
+      <div class="band-head"><span class="eyebrow">With the mod</span><span class="rule"></span></div>
+      <div class="cards">
+        <div class="panel">
+          <div class="shot well"><div class="slot"><img src="captures/items/old-hunter-bell.png" alt=""></div></div>
+          <div class="text">
+            <h4>Old Hunter Bell</h4>
+            <p>owned, the area's boss alive</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="shot marks">
+            <div class="face alfred"></div>
+            <div class="face antal"></div>
+            <div class="face yamamura"></div>
+          </div>
+          <div class="text">
+            <h4>Every mark shows</h4>
+            <p>Old Yharnam: Alfred, Antal<br>and Yamamura at once</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="shot" style="background-image:url('captures/gascoigne-cleric-beast.png'); background-position: 58% 30%; background-size: auto 150%;"></div>
+          <div class="text">
+            <h4>Ring at each</h4>
+            <p>no cap, no rival mark</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="shot" style="background-image:url('captures/henriett-full.png'); background-position: 56% 30%; background-size: auto 140%;"></div>
+          <div class="text">
+            <h4>Summonable again</h4>
+            <p>each time the area reloads</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="frame"><i></i><i></i><i></i><i></i></div>
+</body>
+</html>

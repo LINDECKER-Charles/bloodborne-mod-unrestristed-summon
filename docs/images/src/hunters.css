@@ -1,0 +1,15 @@
+/* The nine hunters the mod offers, as square portraits cut from their summoned close-ups (the hunters folder of the
+   captures). A portrait is a .slot.face sized by its page; the position frames the face. */
+.face {
+  background: #050606 50% 40% / auto 135% no-repeat;
+  filter: saturate(0.8) brightness(1.08);
+}
+.face.gascoigne { background-image: url("captures/hunters/gascoigne.png"); background-position: 50% 40%; }
+.face.alfred { background-image: url("captures/hunters/alfred.png"); background-position: 49% 30%; }
+.face.henriett { background-image: url("captures/hunters/henriett.png"); background-position: 47% 32%; }
+.face.antal { background-image: url("captures/hunters/antal.png"); background-position: 50% 26%; }
+.face.yamamura { background-image: url("captures/hunters/yamamura.png"); background-position: 52% 34%; }
+.face.henryk { background-image: url("captures/hunters/henryk.png"); background-position: 50% 30%; }
+.face.madaras { background-image: url("captures/hunters/madaras.png"); background-position: 50% 36%; }
+.face.damian { background-image: url("captures/hunters/damian.png"); background-position: 51% 32%; }
+.face.valtr { background-image: url("captures/hunters/valtr.png"); background-position: 50% 22%; }
