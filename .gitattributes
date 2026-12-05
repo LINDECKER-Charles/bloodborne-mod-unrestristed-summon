@@ -4,6 +4,7 @@
 # Windows scripts and readme shipped in the release archive
 *.cmd text eol=crlf
 release/files/*.txt text eol=crlf
+release/ready/*.txt text eol=crlf
 
 # Game archives are binary
 *.dcx binary
